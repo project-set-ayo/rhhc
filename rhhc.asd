@@ -24,6 +24,9 @@
 	       :dbd-sqlite3
 	       :dbd-postgres
 
+	       ;; mail
+	       :cl-smtp
+
 	       ;; utilities
                :access
                :cl-ppcre
@@ -64,7 +67,7 @@
 		   (:file "layout")
 					;(:file "actions")
 		   (:file "forms")
-					;(:file "emails")
+		   (:file "emails")
 		   (:file "pages")))
 		 (:file "controllers")
 		 (:file "web")

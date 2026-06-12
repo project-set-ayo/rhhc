@@ -262,31 +262,26 @@
 	  :src "/static/images/contact-us.jpg"
 	  :alt "contact-us"))))))))
 
-(defun display-contact-us-page ()
-  (with-page (:title "FAQ")
+(defun display-contact-us-page (&key success)
+  (with-page (:title "Contact Us")
     (:div.contact-us-area.bg-img.ptb-120
      :style "background-image: url(/static/images/banner-bg.png);"
      (:div.container.mw-1685
       (:div.row.gy-2.mb-70
-       :data-cues "slideInUp"
-       :data-duration "900"
-       (:div.col-lg-4
-        (:span.top-title "CONTACT US"))
+       :data-cues "slideInUp" :data-duration "900"
+       (:div.col-lg-4 (:span.top-title "CONTACT US"))
        (:div.col-lg-8
         (:h2.main-title.ms-auto.mw-975
          "We Provide Quality Home Care & Private Nursing " (:span.word-mark "Service​"))))
       (:div.row.g-4
-       :data-cues "slideInUp"
-       :data-duration "900"
+       :data-cues "slideInUp" :data-duration "900"
        (:div.col-lg-8
-        (contact-us-form))
+        (contact-us-form :success success))
        (:div.col-lg-4
         (:div.contact-us-img.h-100
-         (:img.h-100.object-fit-cover.ukiyo
-	  :src "/static/images/contact-us.jpg"
-	  :alt "contact-us"))))))))
+         (:img.h-100.object-fit-cover.ukiyo :src "/static/images/contact-us.jpg" :alt "contact-us"))))))))
 
-(defun display-faq-page ()
+(defun display-faq-page (&key success)
   ;; Split the list in half for the 2 columns
   (let* ((half (ceiling (length *faqs*) 2))
          (left-faqs (subseq *faqs* 0 half))
@@ -325,7 +320,7 @@
          :data-cues "slideInUp" :data-duration "900"
          (:span.top-title.mb-3.mt-0 "ASK A QUESTION")
          (:h2.main-title.mw-975.mx-auto "Didn’t Find Your Answer? " (:span.word-mark "Ask Here")))
-        (faq-contact-form))))))
+        (faq-contact-form :success success))))))
 
 (defun display-our-services-page ()
   (with-page (:title "Our Services")

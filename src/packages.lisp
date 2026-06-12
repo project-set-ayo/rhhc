@@ -36,10 +36,7 @@
 
 (defpackage rhhc.services
   (:use :cl)
-  (:export ;; notify
-					;#:send-message
-					;#:fetch-message
-   )
+  (:export #:send-email)
   (:local-nicknames (#:utils #:rhhc.utils)
 		    (#:models #:rhhc.models))
   (:documentation "System services."))
@@ -61,10 +58,10 @@
    ;; partials 
    ;; components
    ;; emails
-					;#:generate-receipt-text
-					;#:generate-receipt-html
-					;#:generate-issue-text
-					;#:generate-issue-html
+   #:generate-admin-inquiry-text
+   #:generate-admin-inquiry-html
+   #:generate-user-confirmation-text
+   #:generate-user-confirmation-html
    ;; utils
 					;#:set-flash
 					;#:pop-flash
