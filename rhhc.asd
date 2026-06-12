@@ -51,10 +51,7 @@
 		 (:module "models"
 		  :serial t
 		  :components
-		  ((:file "utils")
-		   ;; (:file "search")
-		   ;; (:file "pagination")
-		   ))
+		  ((:file "utils")))
 		 (:module "services"
 		  :serial t
 		  :components
@@ -63,18 +60,12 @@
 		  :serial t			  
 		  :components
 		  ((:file "utils")
-					;(:file "components")
-					;(:file "layout")
+		   (:file "components")
+		   (:file "layout")
 					;(:file "actions")
-					;(:file "forms")
+		   (:file "forms")
 					;(:file "emails")
-					;(:file "pages")
-		   ))
-		 (:module "controllers"
-		  :serial t			  
-		  :components
-		  ((:file "utils")
-					;(:file "common")
-		   ))
+		   (:file "pages")))
+		 (:file "controllers")
 		 (:file "web")
 		 (:file "main")))))

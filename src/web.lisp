@@ -32,7 +32,7 @@ of the system. Then reference static assets with the /static/ URL prefix."
   "Start web app."
   (format t "~&Starting the web server on port ~a~&" port)
   (force-output)
-  (connect)
+  ;; (connect)
   (serve-static-assets)
 
   (setf *server* (make-instance 'easy-routes:easy-routes-acceptor
@@ -45,19 +45,26 @@ of the system. Then reference static assets with the /static/ URL prefix."
 
 (defun stop ()
   "Stop web app."
-  (disconnect)
+  ;; (disconnect)
   (hunchentoot:stop *server*))
 
-(defmethod hunchentoot:acceptor-dispatch-request
-    :around ((a hunchentoot:acceptor) request)
-  (let ((start-time (get-internal-real-time)))
-    (with-db-connection
-      (unwind-protect
-	   (call-next-method)
-	(let* ((end-time (get-internal-real-time))
-	       (duration (/ (- end-time start-time)
-			    internal-time-units-per-second)))
-	  (log:info "[~a] ~a took ~,3f seconds"
-		    (hunchentoot:request-method request)
-		    (hunchentoot:request-uri request)
-		    duration))))))
+;; (defmethod hunchentoot:acceptor-dispatch-request
+;;     :around ((a hunchentoot:acceptor) request)
+;;   (let ((start-time (get-internal-real-time)))
+;;     (with-db-connection
+;;       (unwind-protect
+;; 	   (call-next-method)
+;; 	(let* ((end-time (get-internal-real-time))
+;; 	       (duration (/ (- end-time start-time)
+;; 			    internal-time-units-per-second)))
+;; 	  (log:info "[~a] ~a took ~,3f seconds"
+;; 		    (hunchentoot:request-method request)
+;; 		    (hunchentoot:request-uri request)
+;; 		    duration))))))
+
+(defmethod hunchentoot:acceptor-status-message ((acceptor easy-routes:easy-routes-acceptor) http-status-code &key &allow-other-keys)
+  "Custom error page handler for Hunchentoot. 
+   Catches 404s after all routes and static file dispatchers fail."
+  (if (= http-status-code hunchentoot:+http-not-found+)
+      (views:display-404-page)
+      (call-next-method)))

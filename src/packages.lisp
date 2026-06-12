@@ -52,8 +52,12 @@
 					;#:display-flash
    ;; pages
 					;#:display-500-page
-					;#:display-404-page
-					;#:display-home-page
+   #:display-404-page
+   #:display-home-page
+   #:display-our-services-page
+   #:display-about-us-page
+   #:display-faq-page
+   #:display-contact-us-page
    ;; partials 
    ;; components
    ;; emails
@@ -94,6 +98,7 @@
 	   #:build-assets)
   (:local-nicknames (#:a #:alexandria)
 		    (#:controllers #:rhhc.controllers)
+		    (#:views       #:rhhc.views)
 		    (#:utils #:rhhc.utils))
   (:documentation "Web-interface for store system."))
 

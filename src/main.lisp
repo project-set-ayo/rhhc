@@ -71,12 +71,7 @@
 				    "config.lisp"))
     (log:info "Loaded config ~S" utils:*config*)
 
-    (models::init-db)
-
-    (let ((slynk-port (or (ignore-errors
-			   (parse-integer (uiop:getenv "SLYNK_PORT")))
-			  4005)))
-      (slynk:create-server :port slynk-port :dont-close t))
+    ;; (models::init-db)
     
     (web:start :port (or (getf options :port)
 			 (ignore-errors
