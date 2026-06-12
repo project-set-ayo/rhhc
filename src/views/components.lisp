@@ -37,6 +37,8 @@
         (:ul.navbar-nav.m-auto
 	 (:li.nav-item
 	  (:a.nav-link :href "/" "Home"))
+	 (:li.nav-item
+	  (:a.nav-link :href "/our-services" "Our Services"))
          (:li.nav-item
 	  (:a.nav-link :href "/about-us" "About us"))
          (:li.nav-item
@@ -334,12 +336,13 @@
 (defun service-card (icon title desc)
   "Generates a full service card for the Services page grid."
   (with-html
-    (:div.services-single-item.h-100.p-4.border.rounded.bg-white
+    (:div.services-single-item.p-4.border.rounded.bg-white.d-flex.flex-column.gap-3
      (:img :src icon
 	   :alt "service"
 	   :style "width: 4rem;")
-     (:h3.mb-3 title)
-     (:p.text-secondary desc)
-     (:a.text-decoration-none.fw-bold.text-primary
-      :href "/our-services" "Learn More "
-      (:i.bi.bi-arrow-right)))))
+     (:div.d-flex.flex-column
+      (:h3.mb-2 title)
+      (:p.text-secondary desc)
+      (:a.text-decoration-none.fw-bold.text-primary
+       :href "/our-services" "Learn More "
+       (:i.bi.bi-arrow-right))))))

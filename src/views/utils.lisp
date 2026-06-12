@@ -14,9 +14,6 @@
     (:title "Caregiver Services"
      :icon "/static/images/carer.png"
      :desc "Professional caregivers dedicated to the well-being of your loved ones.")
-    (:title "Palliative and Hospice Care"
-     :icon "/static/images/home-care.png"
-     :desc "Compassionate care focused on relieving symptoms and improving quality of life.")
     (:title "Rehabilitation Services"
      :icon "/static/images/personal-care.png"
      :desc "Therapies to help seniors regain independence and mobility.")

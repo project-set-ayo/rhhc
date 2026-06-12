@@ -47,14 +47,14 @@
        (:div.col-lg-4
         (:span.top-title.text-uppercase "How We Work"))
        (:div.col-lg-8
-        (:h2.main-title.mb-70.ms-auto.mw-975
+        (:h2.main-title.mb-4.ms-auto.mw-975
          "Delivering Holistic Senior Care That Honors Each Individual's " (:span.word-mark "Lifestyle"))))
       (:div.row.g-4
        (:div.col-lg-4
         (:div.work-content
          :data-cues "slideInUp"
          :data-duration "900"
-         (:h3 "We believe in fostering an environment that promotes independence and respects")
+         (:h3 "We believe in fostering an environment that promotes independence and respect")
          (:div.text-center
           (:img :src "/static/images/work.png" :alt "work"))))
        (:div.col-lg-8
@@ -117,8 +117,8 @@
 			     :alt "service-img")))
          (:div.col-lg-5
           (:div.services-content
-           (:h3 "Our personalized approach ensures that seniors receive the care")
-           (:p "These facilities are designed to support the social well-being of older adults through personalized care plans, professional medical support engaging")
+           (:h3 "Our personalized approach ensures that seniors receive the care they need")
+           (:p "Our services are made-to-measure and support the social well-being of older adults through personalized care plans")
            (:ul.p-0.list-unstyled.services-list
             (check-list-item "Nutritious meal planning")
             (check-list-item "Companionship and social activities")
@@ -164,7 +164,7 @@
         (:div.about-content
          :data-cues "slideInUp"
          :data-duration "900"
-         (:p "Elderly Home and Senior Care services are dedicated to providing a nurturing, secure, and supportive environment for older adults who may require assistance with daily activities, medical needs, or simply companionship")
+         (:p "Senior Care services are dedicated to providing a nurturing, secure, and supportive environment for older adults who may require assistance with daily activities, home care, or simply companionship")
          (:div.row.g-4.align-items-end
           (:div.col-lg-8
            (:div.d-sm-flex.align-items-center.maintaining
@@ -222,22 +222,6 @@
            (:span "Let’s get started")
            (:i.bi.bi-arrow-right :style "font-size: 1.5rem;"))))))))
 
-    ;; Start Partner Area
-    (:div.partner-area.ptb-120
-     (:div.container.mw-1685
-      (:div.text-center
-       :data-cues "slideInUp"
-       :data-duration "900"
-       (:span.top-title.mb-80.text-uppercase
-	"Trusted By 100+ Healthcare Partners"))
-      (:div.swiper.partner-slide.text-center
-       (:div.swiper-wrapper.align-items-center
-        (loop repeat 2 do
-          (loop for i from 1 to 6 do
-            (:div.swiper-slide
-             (:img :src (format nil "/static/images/partner~A.png" i)
-		   :alt "partner"))))))))
-
     ;; Start Contact Us Area
     (:div.contact-us-area.bg-img.ptb-120
      :style "background-image: url(/static/images/banner-bg.png);"
@@ -267,6 +251,7 @@
     (:div.contact-us-area.bg-img.ptb-120
      :style "background-image: url(/static/images/banner-bg.png);"
      (:div.container.mw-1685
+      (:div.row :style "margin-top: 6rem;")
       (:div.row.gy-2.mb-70
        :data-cues "slideInUp" :data-duration "900"
        (:div.col-lg-4 (:span.top-title "CONTACT US"))
@@ -324,6 +309,8 @@
 
 (defun display-our-services-page ()
   (with-page (:title "Our Services")
+    (:div.row :style "margin-top: 9.5rem;")
+    
     (page-banner "our services" "/static/images/banner-bg.png" 
 		 '(("Home" . "/") ("Our Services" . nil)))
     
@@ -338,6 +325,8 @@
 
 (defun display-about-us-page ()
   (with-page (:title "About Us")
+
+    (:div :style "margin-top: 9.5rem;")
     
     ;; Page Banner
     (page-banner "about us" "/static/images/banner-bg.png" 
@@ -366,15 +355,15 @@
         (:div.about-content
          :data-cues "slideInUp"
          :data-duration "900"
-         (:p "Elderly Home and Senior Care services are dedicated to providing a nurturing, secure, and supportive environment for older adults who may require assistance with daily activities, medical needs, or simply companionship")
+         (:p "Care services are dedicated to providing a nurturing, secure, and supportive environment for older adults who may require assistance with daily activities, home care, or simply companionship")
          
          (:div.row.g-4.align-items-end
           (:div.col-lg-8
            (:div.d-sm-flex.align-items-center.maintaining
             (:div.flex-shrink-0.mb-3.mb-sm-0
-             (:div.icon.d-flex.justify-content-center.align-items-center
-              (:img :src "/static/images/icon/about.png"
-		    :alt "about")))
+             (:div.d-flex.justify-content-center.align-items-center
+              (:img :src "/static/images/independent.png"
+		    :alt "independent")))
             (:div.flex-grow-1
              (:h3 "Maintaining Independence")
              (:p "With trained caregivers, healthcare professionals, and a range of recreational programs, elderly homes aim")))
