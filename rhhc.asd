@@ -6,23 +6,10 @@
   :author "Ayo <mail@ayoonipe.com>"
   :license ""
   :description "Website for home care services."
-  :depends-on (;; http client
-	       :dexador
-	       
-	       ;; web stack
+  :depends-on (;; web stack
 	       :hunchentoot
 	       :easy-routes
 	       :spinneret
-
-	       ;; json
-	       :cl-json
-	       
-	       ;; db
-	       :mito
-	       :mito-auth
-	       :mito-attachment
-	       :dbd-sqlite3
-	       :dbd-postgres
 
 	       ;; mail
 	       :cl-smtp
@@ -37,7 +24,6 @@
                :str
 	       :uuid
 	       :cl-dotenv
-	       :decimals
 	       :slynk
 
 	       ;; scripting
@@ -50,11 +36,6 @@
                 :components
                 ((:file "packages")
 		 (:file "utils")
-		 (:file "database")
-		 (:module "models"
-		  :serial t
-		  :components
-		  ((:file "utils")))
 		 (:module "services"
 		  :serial t
 		  :components
@@ -65,7 +46,6 @@
 		  ((:file "utils")
 		   (:file "components")
 		   (:file "layout")
-					;(:file "actions")
 		   (:file "forms")
 		   (:file "emails")
 		   (:file "pages")))

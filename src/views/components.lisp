@@ -41,15 +41,12 @@
 	  (:a.nav-link :href "/our-services" "Our Services"))
          (:li.nav-item
 	  (:a.nav-link :href "/about-us" "About us"))
+	 (:li.nav-item
+	  (:a.nav-link :href "/faq" "FAQ"))
          (:li.nav-item
 	  (:a.nav-link :href "/contact-us" "Contact us"))))
        
        (:div.d-flex.align-items-center.gap-3
-	(:button.bg-transparent.border-0.p-0
-	 :data-bs-toggle "offcanvas"
-	 :data-bs-target "#offcanvasRight"
-	 (:i.bi.bi-info-circle
-	  :style "font-size: 1.5rem;"))
         (:a.default-btn.active
 	 :href "/contact-us"
 	 (:div.d-flex.align-items-center.gap-10
@@ -87,12 +84,21 @@
 	      :alt "logo")))
       
       (:button.btn-close.opacity-1
-       :type "button" :data-bs-dismiss "offcanvas" (:i.ti.ti-x)))
+       :type "button"
+       :data-bs-dismiss "offcanvas"
+       (:i.bi.bi-x
+	:style "font-size: 2rem;")))
      
      (:div.offcanvas-body
       (:ul.mobile-menu
        (:li.mobile-menu-list.without-icon.border-bottom
-	(:a.nav-link :href "/about-us" "About Us")))))
+	(:a.nav-link :href "/our-services" "Our Services"))
+       (:li.mobile-menu-list.without-icon.border-bottom
+	(:a.nav-link :href "/about-us" "About Us"))
+       (:li.mobile-menu-list.without-icon.border-bottom
+	(:a.nav-link :href "/faq" "FAQ"))
+       (:li.mobile-menu-list.without-icon.border-bottom
+	(:a.nav-link :href "/contact-us" "Contact Us")))))
 
     ;; Sidebar Info Offcanvas
     (:div.offcanvas.offcanvas-end.sidebar-info.bg-f2f3f5
@@ -146,14 +152,12 @@
        :data-cues "slideInUp"
        :data-duration "900"
        
-       ;; Col 1: Info Widget
        (:div.col-lg-3.col-sm-6
 	(info-widget))
        
-       ;; Col 2: Useful Links
        (:div.col-lg-3.col-sm-6
 	(:div.footer-single-widget
-	 (:h3 "Useful Link")
+	 (:h3 "Useful Links")
 	 (:ul.import-link.p-0.m-0.list-unstyled
 	  (:li (:a :href "/about-us" "Learn About us"))
 	  (:li (:a :href "/our-services" "Our Services"))
@@ -175,15 +179,20 @@
 	 (:h3 "Subscribe Newsletter")
 	 (:p "Stay connected with the latest news, helpful tips, and heartwarming stories from our blog")
 	 (:form.position-relative.z-1.mb-3
-	  (:input.form-control :type "email" :placeholder "Enter Your Email")
+	  (:input.form-control
+	   :type "email"
+	   :placeholder "Enter Your Email")
 	  (:button.submit-btn.position-absolute.top-50.end-0.translate-middle-y
 	   :type "submit"
-	   (:i.bi.bi-send-fill :style "font-size: 1.5rem; color: white;")))
+	   (:i.bi.bi-send-fill
+	    :style "font-size: 1.5rem; color: white;")))
 	 (:div.form-check
-	  (:input.form-check-input :type "checkbox" :value "" :id "checkDefault")
-	  (:label.form-check-label :for "checkDefault"
-				   "I understand and agree to the "
-				   (:a :href "/terms-conditions" "Terms & Conditions"))))))))
+	  (:input.form-check-input
+	   :type "checkbox" :value "" :id "checkDefault")
+	  (:label.form-check-label
+	   :for "checkDefault"
+	   "I understand and agree to the "
+	   (:a :href "/terms-conditions" "Terms & Conditions"))))))))
     
     (:div.copy-right-area
      (:div.container.mw-1685
@@ -191,26 +200,17 @@
        (:p.mb-0
 	"© "
 	(:span (utils:config :business-name))
-	" All Rights Reserved")
-       
-       ;; Social Links
-       (:ul.p-0.m-0.list-unstyled.d-flex.align-items-center.social-link
-	(:li (:a :href "#" :target "_blank" (:i.bi.bi-facebook)))
-	(:li (:a :href "#" :target "_blank" (:i.bi.bi-twitter-x)))
-	(:li (:a :href "#" :target "_blank" (:i.bi.bi-instagram))))
-       
-       (:div.d-flex.flex-wrap.gap-5.policy
-        (:a.text-decoration-none :href "/privacy-policy" "Privacy Policy")
-        (:a.text-decoration-none :href "/terms-conditions" "Terms & Conditions")))))))
+	" All Rights Reserved"))))))
 
 (defun info-widget ()
   (with-html
-    (:div.footer-single-widget
-     (:a.logo.d-inline-block
-      :href "/"
-      (:img :src "/static/images/rhhc-logo.png"
-	    :alt "logo"
-	    :style "width: 4.5rem;"))
+    (:div.footer-single-widget.d-flex.flex-column.gap-3
+     (:div.text-center
+      (:a.logo
+       :href "/"
+       (:img :src "/static/images/rhhc-logo.png"
+	     :alt "logo"
+	     :style "width: 4.5rem;")))
      (:ul.p-0.m-0.list-unstyled.info-list
       (:li.d-flex
        (:div.flex-shrink-0 (:i.bi.bi-geo-alt-fill :style "color: var(--primary-color); font-size: 1.5rem;"))
@@ -346,3 +346,76 @@
       (:a.text-decoration-none.fw-bold.text-primary
        :href "/our-services" "Learn More "
        (:i.bi.bi-arrow-right))))))
+
+(defun render-about-us-section (&key (container-class "about-us-area ptb-120")
+				  bg-image
+				  (btn-text "More About Us")
+				  (btn-link "/about-us"))
+  "Reusable About Us HTML component."
+  (with-html
+    (:div :class container-class
+          :style (when bg-image (format nil "background-image: url(~A);" bg-image))
+	  (:div.container.mw-1685
+	   (:div.row.gy-2
+	    :data-cues "slideInUp"
+	    :data-duration "900"
+	    (:div.col-lg-4
+	     (:span.top-title.text-uppercase
+	      (format nil "ABOUT ~A" (utils:config :business-short-name))))
+	    (:div.col-lg-8
+	     (:div.mb-60
+	      (:h2.main-title.ms-auto.mw-975
+	       "Compassionate Home Care Services for Everyday " (:span.word-mark "Healthy") " Living"))))
+	   (:div.row.g-4
+	    (:div.col-xl-4
+	     :data-cues "slideInUp" :data-duration "900"
+	     (:div.about-us-img (:img.ukiyo :src "/static/images/about.jpg" :alt "about")))
+	    (:div.col-xl-8
+	     (:div.about-content
+	      :data-cues "slideInUp" :data-duration "900"
+	      (:p "Our support services are dedicated to providing a nurturing, secure, and compassionate environment for older adults who may require assistance with daily activities, home care, or simply meaningful companionship.")
+	      (:div.row.g-4.align-items-end
+	       (:div.col-lg-8
+		(:div.d-sm-flex.align-items-center.maintaining
+		 (:div.flex-shrink-0.mb-3.mb-sm-0
+		  (:div.d-flex.justify-content-center.align-items-center
+		   (:img :src "/static/images/independent.png" :alt "independent")))
+		 (:div.flex-grow-1
+		  (:h3 "Maintaining Independence")
+		  (:p "With dedicated personal support workers and tailored care plans, our goal is to help your loved ones thrive safely at home.")))
+		(:ul.p-0.list-unstyled.about-list
+		 (check-list-item "Keeping Them Safe and Comfortable" :text-class "")
+		 (check-list-item "Support for Chronic Conditions and Mobility" :text-class "")
+		 (check-list-item "Assistance with Medication Reminders" :text-class ""))
+		(:div.about-btn.d-flex.flex-wrap.align-items-center
+		 (:a.default-btn :href btn-link
+				 (:div.d-flex.align-items-center.gap-10
+				  (:span btn-text)
+				  (:i.bi.bi-arrow-right :style "font-size: 1.5rem;")))
+		 (:a.d-flex.align-items-center.mail-us.text-decoration-none
+		  :href (format nil "mailto:~A" (utils:config :business-email))
+		  (:div.flex-shrink-0 (:i.bi.bi-envelope-open :style "font-size: 1.5rem;"))
+		  (:div.flex-grow-1
+		   (:span.d-block "Mail Us")
+		   (:span.mail (utils:config :business-email))))))))))))))
+
+(defun render-contact-us-section (&key success include-spacer)
+  "Reusable Contact Us HTML component."
+  (with-html
+    (:div.contact-us-area.bg-img.ptb-120
+     :style "background-image: url(/static/images/banner-bg.png);"
+     (:div.container.mw-1685
+      (when include-spacer
+        (:div.row :style "margin-top: 6rem;"))
+      (:div.row.gy-2.mb-70
+       :data-cues "slideInUp" :data-duration "900"
+       (:div.col-lg-4 (:span.top-title.text-uppercase "Contact Us"))
+       (:div.col-lg-8
+        (:h2.main-title.ms-auto.mw-975
+         "We Provide Quality Home Care & Personal Support " (:span.word-mark "Services​"))))
+      (:div.row.g-4
+       :data-cues "slideInUp" :data-duration "900"
+       (:div.col-lg-8 (contact-us-form :success success))
+       (:div.col-lg-4
+        (:div.contact-us-img.h-100
+         (:img.h-100.object-fit-cover.ukiyo :src "/static/images/contact-us.jpg" :alt "contact-us"))))))))
